@@ -1,0 +1,228 @@
+
+/* =====================================
+   CUBE DIMENSIONS
+===================================== */
+
+.cube-carousel {
+  --cube-size: clamp(280px, 39vw, 460px);
+  --cube-depth: calc(var(--cube-size) / 2);
+}
+
+/* =====================================
+   3D SCENE
+===================================== */
+
+.cube-carousel__stage {
+  position: relative;
+
+  width: var(--cube-size);
+  height: var(--cube-size);
+
+  perspective: 1300px;
+  perspective-origin: 50% 45%;
+}
+
+/* Static angle to reveal a little of
+   the upper surface of the cube. */
+
+.cube-carousel__tilt {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+
+  transform: rotateX(-7deg);
+  transform-style: preserve-3d;
+}
+
+/* The actual rotating cube */
+
+.cube-carousel__rotor {
+  position: absolute;
+  inset: 0;
+
+  transform-style: preserve-3d;
+
+  will-change: transform;
+}
+
+/* =====================================
+   CUBE FACES
+===================================== */
+
+.cube-carousel__face {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 22px;
+
+  background: #171717;
+
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* FRONT */
+
+.cube-carousel__face--front {
+  transform: translateZ(var(--cube-depth));
+}
+
+/* RIGHT */
+
+.cube-carousel__face--right {
+  transform:
+    rotateY(90deg)
+    translateZ(var(--cube-depth));
+}
+
+/* BACK */
+
+.cube-carousel__face--back {
+  transform:
+    rotateY(180deg)
+    translateZ(var(--cube-depth));
+}
+
+/* LEFT */
+
+.cube-carousel__face--left {
+  transform:
+    rotateY(-90deg)
+    translateZ(var(--cube-depth));
+}
+
+/* =====================================
+   TOP / BOTTOM SURFACES
+===================================== */
+
+.cube-carousel__face--top {
+  border: 1px solid rgb(255 255 255 / 10%);
+
+  background: linear-gradient(
+    135deg,
+    #383838,
+    #171717
+  );
+
+  transform:
+    rotateX(90deg)
+    translateZ(var(--cube-depth));
+}
+
+.cube-carousel__face--bottom {
+  border: 1px solid rgb(255 255 255 / 10%);
+
+  background: linear-gradient(
+    135deg,
+    #111111,
+    #292929
+  );
+
+  transform:
+    rotateX(-90deg)
+    translateZ(var(--cube-depth));
+}
+
+/* =====================================
+   PROJECT IMAGE
+===================================== */
+
+.cube-carousel__face-image {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  pointer-events: none;
+  user-select: none;
+}
+
+/* =====================================
+   FACE CONTENT
+===================================== */
+
+.cube-carousel__face-copy {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  padding: clamp(22px, 3vw, 34px);
+
+  color: white;
+
+  background: linear-gradient(
+    180deg,
+    rgb(0 0 0 / 35%) 0%,
+    transparent 35%,
+    rgb(0 0 0 / 10%) 50%,
+    rgb(0 0 0 / 78%) 100%
+  );
+}
+
+/* =====================================
+   GROUND SHADOW
+===================================== */
+
+.cube-carousel__shadow {
+  position: absolute;
+
+  left: 12%;
+  bottom: -8%;
+
+  width: 76%;
+  height: 24px;
+
+  border-radius: 50%;
+
+  background: rgb(0 0 0 / 75%);
+  filter: blur(22px);
+
+  transform: rotateX(65deg);
+
+  pointer-events: none;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 767px) {
+  .cube-carousel {
+    --cube-size: clamp(230px, 78vw, 340px);
+  }
+
+  .cube-carousel__stage {
+    perspective: 1000px;
+  }
+
+  .cube-carousel__face {
+    border-radius: 18px;
+  }
+
+  .cube-carousel__face-copy {
+    padding: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cube-carousel__rotor {
+    will-change: auto;
+  }
+}

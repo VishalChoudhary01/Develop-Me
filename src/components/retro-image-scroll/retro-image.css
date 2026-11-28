@@ -1,0 +1,41 @@
+
+.retro-image-wash {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 205, 133, 0.32),
+    rgba(174, 111, 65, 0.06) 48%,
+    rgba(65, 36, 20, 0.24)
+  );
+
+  mix-blend-mode: soft-light;
+}
+
+.retro-image-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+
+  background-size: 180px 180px;
+  mix-blend-mode: soft-light;
+}
+
+.retro-image-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+
+  background: radial-gradient(
+    ellipse at center,
+    transparent 38%,
+    rgba(24, 15, 10, 0.5) 100%
+  );
+}

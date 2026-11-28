@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  margin: 0;
+  font-family: "Roboto Flex", sans-serif;
+  font-optical-sizing: auto;
+  font-synthesis: none;
+}
+
+.font-variable {
+  font-family: "Roboto Flex", sans-serif;
+  font-optical-sizing: none;
+  font-synthesis: none;
+}
