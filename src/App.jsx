@@ -1,4 +1,8 @@
 import { ReactLenis } from "lenis/react";
+import Portfolio from "./pages/Portfolio";
+
+import {Footer,Header} from "./components/layout"
+import ScrollUI from "./components/common/ScrollUi";
 
 function App() {
   return (
@@ -12,9 +16,14 @@ function App() {
           wheelMultiplier: 0.9,
           anchors: true,
           syncTouch: false,
+
           respectReducedMotion: true,
         }}
       />
+       <ScrollUI />
+      <Header/>
+      <Portfolio/>
+      <Footer/>
       
       
     </>

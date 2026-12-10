@@ -1,18 +1,243 @@
+
 @import "tailwindcss";
+
+/* Sporting Grotesque */
+@font-face {
+  font-family: "Sporting Grotesque";
+  src: url("/font/sporting-grotesque/SportingGrotesque-Regular.otf") format("opentype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Sporting Grotesque";
+  src: url("/font/sporting-grotesque/SportingGrotesque-Bold.otf") format("opentype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* Bw Gradual */
+@font-face {
+  font-family: "Bw Gradual DEMO";
+  src: url("/font/bw-gradual-demo-regular-font/bwgradualdemo-regular.otf") format("opentype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bw Gradual DEMO";
+  src: url("/font/bw-gradual-demo-regular-font/bwgradualdemo-mediumitalic.otf") format("opentype");
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+}
 
 html {
   scroll-behavior: auto;
 }
 
-body {
-  margin: 0;
-  font-family: "Roboto Flex", sans-serif;
-  font-optical-sizing: auto;
-  font-synthesis: none;
+ html { scrollbar-width: none; }          
+  html::-webkit-scrollbar { display: none; }
+
+:root {
+  /* Base palette — the values already rendered by the hero and the header */
+  --canvas: #fdfffb; /* page surface behind the hero */
+  --ink: #000000; /* primary text, outlines, fills */
+  --paper: #ffffff; /* inverse text, icon circles, hover fills */
+
+  /* Brand accent — the value currently rendered by the skills dots and glow.
+     The other lime values elsewhere in the app fold into this one as a separate,
+     deliberate visual step; this token must not change on its own. */
+  --lime: #b8ff00;
+  --lime-glow: rgba(184, 255, 0, 0.5);
+  --lime-pill: #c6ff00; /* badge pills in the about pile; folds into --lime later */
+
+  /* Card surface wash on dark sections */
+  --surface-card-wash: #ffffff0b;
+
+  /* Section frame: outer gutter (compact = mobile) and the xl inset rhythm */
+  --gutter-section-compact: 10px;
+  --frame-inset: 65px;
+  --frame-inset-top: 90px;
+  --frame-inset-bottom: 70px;
+
+  /* Dark surfaces and the mint tag */
+  --surface-dark: #141414;
+  --mint: #c9fbe6;
+
+  /* Contact form: active underline and muted copy */
+  --field-active: #74b11a;
+  --muted-form: #8b8b8b;
+
+  /* Brand accent shared by the footer wordmark, its hover states and the scroll UI */
+  --lime-brand: #c7ff42;
+  --lime-deep: #8fd10f; /* the shadowed wave under the scroll rail's liquid */
+
+  /* Muted text steps: footer labels, footer links, footer legal row */
+  --muted-label: #757575;
+  --muted-light: #e4e4e4;
+  --muted-footer: #8a8a8a;
+
+  /* Layout widths */
+  --width-frame: 1440px; /* the Figma desktop frame */
+  --width-heading-box: 1053px; /* centred heading measure used by the about section */
 }
 
-.font-variable {
-  font-family: "Roboto Flex", sans-serif;
-  font-optical-sizing: none;
-  font-synthesis: none;
+/* Root variables exposed as Tailwind utilities.
+   `inline` so a utility resolves to the root property itself instead of a second copy
+   of the value — changing the palette in :root then updates every utility at once. */
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-surface-dark: var(--surface-dark);
+  --color-mint: var(--mint);
+  --color-field-active: var(--field-active);
+  --color-muted-form: var(--muted-form);
+
+  --color-lime-brand: var(--lime-brand);
+  --color-muted-label: var(--muted-label);
+  --color-muted-light: var(--muted-light);
+  --color-muted-footer: var(--muted-footer);
+
+  --color-lime: var(--lime);
+  --color-lime-glow: var(--lime-glow);
+  /* --lime-pill has no utility: it is consumed inside an inline gradient, so only the root value is needed */
+  --color-surface-card-wash: var(--surface-card-wash);
+
+  --spacing-section-gutter-compact: var(--gutter-section-compact);
+  --spacing-frame-inset: var(--frame-inset);
+  --spacing-frame-inset-top: var(--frame-inset-top);
+  --spacing-frame-inset-bottom: var(--frame-inset-bottom);
+
+  --container-frame: var(--width-frame);
+  --container-heading-box: var(--width-heading-box);
+}
+
+@theme {
+  /* Font families */
+  --font-sans: "Sporting Grotesque", sans-serif;
+  --font-sporting: "Sporting Grotesque", sans-serif;
+  --font-sporting-grotesque: "Sporting Grotesque", sans-serif;
+
+  --font-brand: "Bw Gradual DEMO", sans-serif;
+  --font-bw-gradual: "Bw Gradual DEMO", sans-serif;
+
+  /* Dedicated wordmark family */
+  --font-wordmark: "Sporting Grotesque", sans-serif;
+
+  /* Extracted type scale */
+  --text-hero: 78px;
+  --text-hero--line-height: 126px;
+  --text-hero--letter-spacing: -0.03em;
+  --text-hero--font-weight: 700;
+
+  --text-contact-display: 78px;
+  --text-contact-display--line-height: 113px;
+  --text-contact-display--letter-spacing: -0.03em;
+  --text-contact-display--font-weight: 700;
+
+  --text-display-large: 64px;
+  --text-display-large--line-height: 64px;
+  --text-display-large--letter-spacing: -0.07em;
+  --text-display-large--font-weight: 700;
+
+  --text-section-heading: 58px;
+  --text-section-heading--line-height: 86px;
+  --text-section-heading--letter-spacing: -0.03em;
+  --text-section-heading--font-weight: 700;
+
+  --text-card-title: 26px;
+  --text-card-title--line-height: 34px;
+  --text-card-title--font-weight: 700;
+
+  --text-tag: 20px;
+  --text-tag--line-height: 34px;
+
+  --text-body: 18px;
+  --text-body--line-height: 33px;
+
+  --text-button: 18px;
+  --text-button--line-height: 18px;
+  --text-button--letter-spacing: -0.04em;
+
+  --text-navigation: 16px;
+  --text-navigation--line-height: 18px;
+
+  --text-label: 16px;
+  --text-label--line-height: 20px;
+
+  --text-description: 16px;
+  --text-description--line-height: 27px;
+
+  --text-footer: 16px;
+  --text-footer--line-height: 24px;
+  --text-footer--letter-spacing: -0.03em;
+
+  --text-link: 16px;
+  --text-link--line-height: 18px;
+  --text-link--letter-spacing: -0.02em;
+
+  --text-wordmark: 34px;
+  --text-wordmark--line-height: 34px;
+  --text-wordmark--letter-spacing: -0.02em;
+  --text-wordmark--font-weight: 800;
+
+  /* Layout references */
+  --spacing-section-gutter: 15px;
+  --spacing-header-inset: 50px;
+  --spacing-content-inset: 80px;
+  --spacing-navigation-gap: 36px;
+  --spacing-process-card-gap: 10px;
+  --spacing-process-card-padding: 30px;
+  --spacing-contact-inset: 35px;
+  --spacing-label-padding-y: 10px;
+  --spacing-label-padding-x: 20px;
+
+  /* Corner radius */
+  --radius-highlight: 11px;
+  --radius-category-tag: 20px;
+  --radius-section-icon: 22px;
+  --radius-icon-tile: 29px;
+  --radius-card: 30px;
+  --radius-pill-button: 39px;
+  --radius-large-container: 40px;
+  --radius-logo-tile: 45px;
+  --radius-footer-image: 52px;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    min-width: 320px;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-width: 320px;
+    margin: 0;
+    font-family: var(--font-sporting);
+  }
+}
+
+/* Stable logo typography */
+@layer components {
+  .site-wordmark {
+    font-family: var(--font-wordmark);
+    font-size: var(--text-wordmark);
+    font-weight: var(--text-wordmark--font-weight);
+    font-style: normal;
+    font-synthesis: none;
+    line-height: 1;
+    letter-spacing: var(--text-wordmark--letter-spacing);
+    white-space: nowrap;
+  }
 }
