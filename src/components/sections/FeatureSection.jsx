@@ -488,7 +488,7 @@ const FeatureSection = () => {
           <span className="block">
             Websites since{" "}
             <HeadMark delay={0.75} nudge="-top-[0.026em]">
-              2013
+              2023
             </HeadMark>
           </span>
         </h2>

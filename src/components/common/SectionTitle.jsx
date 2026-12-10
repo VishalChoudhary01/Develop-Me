@@ -1,6 +1,11 @@
 import { useRef } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
 
+/*
+  SectionTitle — "(down arrow) Label" pill.
+  Sizes: 36px phone -> 40px tablet -> 44px desktop (xl, the Figma size).
+*/
+
 const toneStyles = {
   light: {
     border: "border-paper",
@@ -85,7 +90,7 @@ export default function SectionTitle({
               }
             : undefined
         }
-        className={`relative z-10 flex size-[44px] shrink-0 items-center justify-center rounded-full border-[1.5px] ${styles.border}`}
+        className={`relative z-10 flex size-[36px] shrink-0 items-center justify-center rounded-full border-[1.5px] md:size-[40px] xl:size-[44px] ${styles.border}`}
       >
         <motion.img
           src="/icons/down.svg"
@@ -106,7 +111,7 @@ export default function SectionTitle({
             stiffness: 300,
             damping: 18,
           }}
-          className={`size-4 ${styles.icon}`}
+          className={`size-[14px] md:size-4 ${styles.icon}`}
         />
       </motion.span>
 
@@ -127,7 +132,7 @@ export default function SectionTitle({
           ease: [0.16, 1, 0.3, 1],
           delay: 0.12,
         }}
-        className={`flex h-[44px] items-center rounded-full border-[1.5px] ${styles.border} ${styles.text} font-sporting md:text-tag px-[20px] py-[10px] text-[16px] leading-none md:leading-none`}
+        className={`flex h-[36px] items-center rounded-full border-[1.5px] md:h-[40px] xl:h-[44px] ${styles.border} ${styles.text} font-sporting px-[16px] text-[14px] leading-none md:px-[18px] md:text-[17px] md:leading-none xl:px-[20px] xl:py-[10px] xl:text-tag xl:leading-none`}
       >
         {title}
       </motion.span>

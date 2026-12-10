@@ -6,22 +6,32 @@ import Mark from "../common/Mark";
 
 
 // Social links
+// const socials = [
+//   {
+//     label: "Twitter",
+//     href: "#",
+//     node: <img src="/icons/twitter.svg" alt="" className="h-full w-full object-contain" />,
+//   },
+//   {
+//     label: "Instagram",
+//     href: "#",
+//     node: <img src="/icons/instagram.svg" alt="" className="h-full w-full object-contain" />,
+//   },
+//   {
+//     label: "Facebook",
+//     href: "#",
+//     node: <img src="/icons/fb.svg" alt="" className="h-full w-full object-contain" />,
+//   },
+// ];
+
+
+// mirrored on phones only; from md up (the Figma desktop rail) they stay exactly as they are now
+const ICON = "h-full w-full object-contain rotate-90 md:rotate-0 ";
+
 const socials = [
-  {
-    label: "Twitter",
-    href: "#",
-    node: <img src="/icons/twitter.svg" alt="" className="h-full w-full object-contain" />,
-  },
-  {
-    label: "Instagram",
-    href: "#",
-    node: <img src="/icons/instagram.svg" alt="" className="h-full w-full object-contain" />,
-  },
-  {
-    label: "Facebook",
-    href: "#",
-    node: <img src="/icons/fb.svg" alt="" className="h-full w-full object-contain" />,
-  },
+  { label: "Twitter",   href: "#", node: <img src="/icons/twitter.svg"   alt="" className={ICON} /> },
+  { label: "Instagram", href: "#", node: <img src="/icons/instagram.svg" alt="" className={ICON} /> },
+  { label: "Facebook",  href: "#", node: <img src="/icons/fb.svg"        alt="" className={ICON} /> },
 ];
 
 const HeroSection = () => {
@@ -31,7 +41,7 @@ const HeroSection = () => {
 
       <section
         id="home"
-        className="bg-canvas relative w-full overflow-hidden bg-[url('/images/background/home-gradient.svg')] bg-cover bg-center bg-no-repeat "
+        className="bg-canvas relative w-full  overflow-hidden bg-[url('/images/background/home-gradient.svg')] bg-cover bg-center bg-no-repeat "
       >
         <div className="mx-auto w-full max-w-frame xl:min-h-[832px]">
           {/* Header spacing */}
@@ -58,7 +68,7 @@ const HeroSection = () => {
                 delay: reduceMotion ? 0 : 0.12,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="font-sporting xl:text-hero text-[35px] leading-[1.615] font-bold tracking-[-0.03em] text-ink sm:text-[46px] lg:text-[78px]"
+              className="font-sporting xl:text-hero text-pretty text-[35px] leading-[1.615] font-bold tracking-[-0.03em] text-ink sm:text-[46px] lg:text-[78px]"
             >
               Trusted{" "}
               <Mark delay={0.58} reduceMotion={reduceMotion}>

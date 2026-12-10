@@ -1,12 +1,28 @@
+/*
+  FluidButton — pill button with the "fluid fill" hover (fill rises from the bottom,
+  label flips colour, icon circle stays put).
+
+  SIZES  (phone -> tablet -> desktop)
+    hero     52px -> 64px -> 78px x 247px   "Schedule a Call". Below xl the width is NATURAL
+                                            (icon + label + padding), only xl locks the Figma 247px,
+                                            so a long label can never be clipped on a small screen.
+    compact  44px -> 48px (xl)               small buttons (e.g. "Subscribe me")
+
+  TONES   light (black outline / fill)  ·  dark (white outline / fill, dark icon circle)
+  RENDERS <a> by default, <button> with  as="button"
+*/
+
 const SIZE_VARIANTS = {
   hero: {
     button:
-      "h-[78px] w-[247px] gap-[13px] text-[18px] leading-[18px] tracking-[-0.04em]  rounded-pill-button pr-[21px] text-button md:h-[78px]",
-    icon: "size-[44px] md:size-[54px]",
+      "h-[52px] gap-[10px] rounded-full pr-[18px] text-[15px] leading-none tracking-[-0.03em] " +
+      "md:h-[64px] md:gap-[12px] md:pr-[20px] md:text-[16px] " +
+      "xl:h-[78px] xl:w-[247px] xl:gap-[13px] xl:pr-[21px] xl:text-button",
+    icon: "size-[38px] md:size-[46px] xl:size-[54px]",
   },
   compact: {
-    button: "h-[44px] w-[120px] gap-[10px] rounded-full pr-[14px] text-link xl:h-[48px]",
-    icon: "size-[40px] md:size-[50px]",
+    button: "h-[44px] min-w-[120px] gap-[10px] rounded-full pr-[14px] text-link xl:h-[48px]",
+    icon: "size-[34px] md:size-[40px] xl:size-[44px]",
   },
 };
 
