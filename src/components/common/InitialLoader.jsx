@@ -1,28 +1,20 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 
-const PERSISTENT_KEY = "devlop-me:intro-complete:v1";
-const LEGACY_SESSION_KEY = "devlop-me:initial-loader-complete";
+const PERSISTENT_KEY = "devlop-me:intro-complete:v2";
 const MINIMUM_DISPLAY_MS = 850;
 const MAXIMUM_DISPLAY_MS = 4500;
 const EXIT_DURATION_MS = 420;
 
-// This document-level guard prevents accidental remounts from replaying the intro.
+// This document-level guard prevents accidental remounts from replaying a
+// loader that has already completed in the current page lifecycle.
 let completedInCurrentDocument = false;
 
 export const hasCompletedInitialLoader = () => {
   if (completedInCurrentDocument) return true;
 
   try {
-    if (window.localStorage.getItem(PERSISTENT_KEY) === "true") return true;
-
-    // Migrate visitors who already completed the older session-only loader.
-    if (window.sessionStorage.getItem(LEGACY_SESSION_KEY) === "true") {
-      window.localStorage.setItem(PERSISTENT_KEY, "true");
-      return true;
-    }
-
-    return false;
+    return window.localStorage.getItem(PERSISTENT_KEY) === "true";
   } catch {
     return false;
   }
@@ -47,21 +39,27 @@ const InitialLoader = ({ onComplete }) => {
   const initialPhase = useRef(phase);
   const exitStarted = useRef(false);
   const finished = useRef(phase === "done");
+  const unlockScrollRef = useRef(() => {});
 
-  // Lock the page only for the first intro. This effect deliberately does not
-  // depend on phase, so the scroll lock stays in place throughout the fade-out.
+  // Lock scrolling for the complete lifetime of the first intro. The lock is
+  // released when the exit animation finishes, not when this component unmounts.
   useEffect(() => {
     if (initialPhase.current === "done") return undefined;
-
-    // Persist as soon as the first loader display begins. This prevents a
-    // remount or scroll-driven subtree update from replaying the overlay.
-    rememberLoaderCompletion();
 
     const root = document.documentElement;
     const body = document.body;
     const previousRootOverflow = root.style.overflow;
     const previousBodyOverflow = body.style.overflow;
+    let isScrollLocked = true;
 
+    const unlockScroll = () => {
+      if (!isScrollLocked) return;
+      isScrollLocked = false;
+      root.style.overflow = previousRootOverflow;
+      body.style.overflow = previousBodyOverflow;
+    };
+
+    unlockScrollRef.current = unlockScroll;
     root.style.overflow = "hidden";
     body.style.overflow = "hidden";
 
@@ -95,12 +93,13 @@ const InitialLoader = ({ onComplete }) => {
       window.removeEventListener("load", handlePageLoad);
       window.clearTimeout(minimumTimer);
       window.clearTimeout(fallbackTimer);
-      root.style.overflow = previousRootOverflow;
-      body.style.overflow = previousBodyOverflow;
+      unlockScroll();
+      unlockScrollRef.current = () => {};
     };
   }, []);
 
-  // Complete only after the overlay has had time to finish its exit animation.
+  // Persist completion and unlock the document only after the overlay has
+  // finished fading out. An interrupted loader can therefore run again.
   useEffect(() => {
     if (phase !== "exit") return undefined;
 
@@ -108,6 +107,7 @@ const InitialLoader = ({ onComplete }) => {
     const finishTimer = window.setTimeout(() => {
       if (finished.current) return;
       finished.current = true;
+      unlockScrollRef.current();
       rememberLoaderCompletion();
       setPhase("done");
       onComplete?.();

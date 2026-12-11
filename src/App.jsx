@@ -15,25 +15,24 @@ function App() {
   }, []);
 
   return (
-    <>
+    <ReactLenis
+      root
+      options={{
+        autoRaf: true,
+        lerp: 0.075,
+        smoothWheel: true,
+        wheelMultiplier: 0.9,
+        anchors: true,
+        syncTouch: false,
+        respectReducedMotion: true,
+      }}
+    >
       <InitialLoader onComplete={handleLoaderComplete} />
-      <ReactLenis
-        root
-        options={{
-          autoRaf: true,
-          lerp: 0.075,
-          smoothWheel: true,
-          wheelMultiplier: 0.9,
-          anchors: true,
-          syncTouch: false,
-          respectReducedMotion: true,
-        }}
-      />
       <ScrollUI />
       <Header />
       <Portfolio heroIntroComplete={heroIntroComplete} />
       <Footer />
-    </>
+    </ReactLenis>
   );
 }
 
