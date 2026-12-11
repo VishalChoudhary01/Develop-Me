@@ -86,8 +86,8 @@ const InitialLoader = ({ onComplete }) => {
     };
   }, []);
 
-  // Persist completion and unlock the document only after the overlay has
-  // finished fading out. An interrupted loader can therefore run again.
+  // Mark completion and unlock the document only after the overlay has
+  // finished fading out. A fresh page visit always starts a new loader.
   useEffect(() => {
     if (phase !== "exit") return undefined;
 
