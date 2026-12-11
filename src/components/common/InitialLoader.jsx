@@ -1,20 +1,28 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 
-const SESSION_KEY = "devlop-me:initial-loader-complete";
+const PERSISTENT_KEY = "devlop-me:intro-complete:v1";
+const LEGACY_SESSION_KEY = "devlop-me:initial-loader-complete";
 const MINIMUM_DISPLAY_MS = 850;
 const MAXIMUM_DISPLAY_MS = 4500;
 const EXIT_DURATION_MS = 420;
 
-// This module-level guard also protects against an accidental component remount
-// before the browser session changes.
+// This document-level guard prevents accidental remounts from replaying the intro.
 let completedInCurrentDocument = false;
 
 export const hasCompletedInitialLoader = () => {
   if (completedInCurrentDocument) return true;
 
   try {
-    return window.sessionStorage.getItem(SESSION_KEY) === "true";
+    if (window.localStorage.getItem(PERSISTENT_KEY) === "true") return true;
+
+    // Migrate visitors who already completed the older session-only loader.
+    if (window.sessionStorage.getItem(LEGACY_SESSION_KEY) === "true") {
+      window.localStorage.setItem(PERSISTENT_KEY, "true");
+      return true;
+    }
+
+    return false;
   } catch {
     return false;
   }
@@ -24,7 +32,7 @@ const rememberLoaderCompletion = () => {
   completedInCurrentDocument = true;
 
   try {
-    window.sessionStorage.setItem(SESSION_KEY, "true");
+    window.localStorage.setItem(PERSISTENT_KEY, "true");
   } catch {
     // The in-memory guard still prevents the loader from returning this page.
   }
