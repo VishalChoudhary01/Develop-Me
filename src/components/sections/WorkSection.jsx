@@ -73,7 +73,7 @@ const WorkCard = ({ step, active, tilt, reduced }) => (
     </div>
 
     <p
-      className={`font-brand text-body-mobile md:text-body-tablet xl:text-body mt-8 transition-colors duration-300 xl:mt-[40px] ${
+      className={`font-brand text-body-mobile md:text-body-tablet md:leading-[28px] xl:text-body mt-8 transition-colors duration-300 xl:mt-[40px] ${
         active ? "text-ink" : "text-white/80"
       }`}
     >
