@@ -131,9 +131,9 @@ html {
 
   /* Shared responsive typography — mobile (<768px), tablet (768–1279px).
      Desktop roles below remain the source of truth at xl (1280px+). */
-  --text-section-heading-mobile: 1.5rem;
+  --text-section-heading-mobile: 1.625rem;
   --text-section-heading-mobile--line-height: 1.25;
-  --text-section-heading-tablet: 2rem;
+  --text-section-heading-tablet: 2.125rem;
   --text-section-heading-tablet--line-height: 1.25;
 
   --text-card-title-mobile: 1.25rem;

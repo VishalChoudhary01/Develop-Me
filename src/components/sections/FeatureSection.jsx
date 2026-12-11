@@ -502,7 +502,7 @@ const FeatureSection = () => {
 
         {/* compact only: label sits in the flow, above the pile */}
         {!isDesktop && (
-          <p className="font-sporting text-ink m-0 mt-12 px-5 text-[20px] leading-[30px] font-bold uppercase sm:px-8 md:text-[22px] md:leading-[34px]">
+          <p className="mx-auto mt-10 w-full max-w-frame px-5 text-left font-sporting text-[16px] leading-[1.4] font-bold tracking-[0.02em] text-ink uppercase sm:px-8 md:mt-12 md:text-[18px]">
             Previously
             <br />
             worked on

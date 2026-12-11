@@ -60,7 +60,7 @@ const Footer = () => {
             <a
               href="#home"
               aria-label="Devlop.me home"
-              className="font-wordmark text-lime-brand xl:text-wordmark mt-px h-fit w-fit text-[22px] leading-none font-extrabold tracking-[-0.02em] md:text-[26px]"
+              className="font-wordmark text-lime-brand xl:text-wordmark mt-px h-fit w-fit text-[18px] leading-none font-extrabold tracking-[-0.02em] md:text-[22px]"
             >
               DEVLOP.ME
             </a>
