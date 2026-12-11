@@ -172,7 +172,7 @@ const ProgressBar = ({ m }) => {
   return (
     <motion.div
       style={{ opacity: visible }}
-      className="pointer-events-none fixed inset-x-0 top-0 z-[70] px-[10px] pt-[3px] md:px-[15px]"
+      className="pointer-events-none fixed inset-x-0 top-0 z-[70] hidden px-[10px] pt-[3px] md:block md:px-[15px]"
     >
       <div className="relative flex gap-[6px]">
         {items.map((item) => (
@@ -201,6 +201,89 @@ const ProgressBar = ({ m }) => {
             />
           )}
         </motion.span>
+      </div>
+    </motion.div>
+  );
+};
+
+/* ============================ 1b. mobile reading progress ============================ */
+
+const MobileProgress = ({ m }) => {
+  const { scrollY, scrollYProgress, items, active, reduced } = m;
+  const progress = useSpring(scrollYProgress, {
+    stiffness: reduced ? 1000 : 180,
+    damping: reduced ? 100 : 32,
+    mass: 0.4,
+  });
+  const opacity = useTransform(scrollY, [0, 28, 84], [0, 0.72, 1]);
+  const y = useTransform(scrollY, [0, 84], [10, 0]);
+  const percentage = useTransform(scrollYProgress, (value) => Math.round(clamp(value) * 100));
+  const activeLabel = items[active]?.label ?? "Intro";
+  const sectionNumber = String(Math.min(active + 1, items.length || 1)).padStart(2, "0");
+  const sectionTotal = String(items.length || 1).padStart(2, "0");
+
+  return (
+    <motion.div
+      aria-label={`Reading progress: ${activeLabel}`}
+      style={{
+        opacity,
+        y,
+        bottom: "max(16px, env(safe-area-inset-bottom))",
+      }}
+      className="pointer-events-none fixed inset-x-0 z-[70] mx-auto w-[min(320px,calc(100%-32px))] md:hidden"
+    >
+      <div className="relative overflow-hidden rounded-[18px] border border-white/10 bg-[#111111]/90 px-4 py-3 shadow-[0_12px_36px_rgba(0,0,0,0.22)] backdrop-blur-2xl">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-10 left-8 h-16 w-28 rounded-full bg-[#C7FF42]/10 blur-2xl"
+        />
+
+        <div className="relative flex items-center justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <span className="relative flex size-2 shrink-0">
+              {!reduced && (
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#C7FF42]/50" />
+              )}
+              <span className="relative inline-flex size-2 rounded-full bg-[#C7FF42] shadow-[0_0_10px_rgba(199,255,66,0.65)]" />
+            </span>
+
+            <span className="font-brand shrink-0 text-[9px] leading-none tracking-[0.16em] text-white/45 uppercase">
+              Reading
+            </span>
+            <motion.span
+              key={activeLabel}
+              initial={reduced ? false : { opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: reduced ? 0 : 0.22, ease: "easeOut" }}
+              className="font-brand min-w-0 truncate text-[12px] leading-none text-white"
+            >
+              {activeLabel}
+            </motion.span>
+          </div>
+
+          <div className="flex shrink-0 items-center gap-2">
+            <span className="font-brand text-[10px] leading-none tabular-nums text-white/35">
+              {sectionNumber}/{sectionTotal}
+            </span>
+            <span aria-hidden="true" className="h-3 w-px bg-white/15" />
+            <motion.span className="font-brand min-w-[30px] text-right text-[12px] leading-none tabular-nums text-[#C7FF42]">
+              {percentage}
+            </motion.span>
+            <span className="font-brand text-[10px] leading-none text-[#C7FF42]/70">%</span>
+          </div>
+        </div>
+
+        <div className="relative mt-2.5 h-[2px] overflow-hidden rounded-full bg-white/10">
+          <motion.span
+            aria-hidden="true"
+            style={{
+              scaleX: progress,
+              transformOrigin: "left center",
+              boxShadow: reduced ? "none" : "0 0 10px rgba(199,255,66,0.5)",
+            }}
+            className="absolute inset-0 rounded-full bg-gradient-to-r from-[#B8FF00] via-[#C7FF42] to-[#F2FFD0]"
+          />
+        </div>
       </div>
     </motion.div>
   );
@@ -364,10 +447,14 @@ const ScrollUI = () => {
   const m = useScrollModel();
   return (
     <>
+      {/* Original segmented progress and draggable rail remain desktop/tablet only. */}
       <ProgressBar m={m} />
       <div className="hidden md:block">
         <ScrollRail m={m} />
       </div>
+
+      {/* Compact section-aware reading progress replaces the desktop strip on phones. */}
+      <MobileProgress m={m} />
     </>
   );
 };

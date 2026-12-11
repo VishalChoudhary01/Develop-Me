@@ -8,7 +8,7 @@ const START_ANGLE = 78;
 
 
 const Label = ({ children }) => (
-  <p className="font-sporting text-muted-label xl:text-footer m-0 text-[14px] leading-[20px] font-bold">
+  <p className="font-sporting text-muted-label text-supporting-mobile md:text-supporting-tablet xl:text-footer m-0 font-bold">
     {children}
   </p>
 );
@@ -19,7 +19,7 @@ const LinkList = ({ items }) => (
       <li key={item.label}>
         <a
           href={item.href}
-          className="font-sporting text-muted-light hover:text-lime-brand inline-block py-[6px] text-[15px] leading-[22px] uppercase transition-colors duration-300 xl:py-0 xl:text-[16px] xl:leading-[24px]"
+          className="font-sporting text-muted-light hover:text-lime-brand inline-block py-[6px] text-supporting-mobile md:text-supporting-tablet uppercase transition-colors duration-300 xl:py-0 xl:text-[16px] xl:leading-[24px]"
         >
           {item.text}
         </a>
@@ -60,12 +60,12 @@ const Footer = () => {
             <a
               href="#home"
               aria-label="Devlop.me home"
-              className="font-wordmark text-lime-brand xl:text-wordmark mt-px h-fit w-fit text-[26px] leading-none font-extrabold tracking-[-0.02em] md:text-[30px]"
+              className="font-wordmark text-lime-brand xl:text-wordmark mt-px h-fit w-fit text-[18px] leading-none font-extrabold tracking-[-0.02em] md:text-[22px]"
             >
               DEVLOP.ME
             </a>
 
-            <h2 className="font-sporting text-paper xl:text-display-large m-0 mt-8 text-[length:clamp(36px,11vw,52px)] leading-none font-bold tracking-[-0.07em] whitespace-nowrap md:mt-10 md:text-[56px] xl:col-span-3 xl:col-start-2 xl:mt-0">
+            <h2 className="font-sporting text-paper text-section-heading-mobile md:text-section-heading-tablet xl:text-display-large m-0 mt-8 font-bold tracking-[-0.07em] whitespace-nowrap md:mt-10 xl:leading-none xl:col-span-3 xl:col-start-2 xl:mt-0">
               As you can
             </h2>
 
@@ -97,13 +97,13 @@ const Footer = () => {
               <p className="font-sporting text-paper order-1 m-0 text-[20px] leading-[24px] font-bold tracking-[-0.02em] uppercase xl:order-none xl:text-[22px]">
                 Besnik
               </p>
-              <p className="font-sporting text-muted-footer order-3 m-0 basis-full text-[13px] leading-[20px] xl:order-none xl:basis-auto xl:text-[18px] xl:leading-[24px]">
+              <p className="font-sporting text-muted-footer text-supporting-mobile md:text-supporting-tablet order-3 m-0 basis-full xl:order-none xl:basis-auto xl:text-[18px] xl:leading-[24px]">
                 © devlop.me 2022
               </p>
               <span aria-hidden="true" className="hidden xl:block" />
               <a
                 href="#privacy"
-                className="font-sporting text-muted-footer hover:text-paper order-2 text-[13px] leading-[24px] uppercase transition-colors duration-300 xl:order-none xl:text-[18px]"
+                className="font-sporting text-muted-footer hover:text-paper text-supporting-mobile md:text-supporting-tablet order-2 uppercase transition-colors duration-300 xl:order-none xl:text-[18px] xl:leading-[24px]"
               >
                 Privacy - Terms
               </a>

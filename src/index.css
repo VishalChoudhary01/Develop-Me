@@ -129,6 +129,28 @@ html {
   /* Dedicated wordmark family */
   --font-wordmark: "Sporting Grotesque", sans-serif;
 
+  /* Shared responsive typography — mobile (<768px), tablet (768–1279px).
+     Desktop roles below remain the source of truth at xl (1280px+). */
+  --text-section-heading-mobile: 1.625rem;
+  --text-section-heading-mobile--line-height: 1.25;
+  --text-section-heading-tablet: 2.125rem;
+  --text-section-heading-tablet--line-height: 1.25;
+
+  --text-card-title-mobile: 1.25rem;
+  --text-card-title-mobile--line-height: 1.35;
+  --text-card-title-tablet: 1.5rem;
+  --text-card-title-tablet--line-height: 1.35;
+
+  --text-body-mobile: 1rem;
+  --text-body-mobile--line-height: 1.65;
+  --text-body-tablet: 1.0625rem;
+  --text-body-tablet--line-height: 1.65;
+
+  --text-supporting-mobile: 0.875rem;
+  --text-supporting-mobile--line-height: 1.55;
+  --text-supporting-tablet: 0.9375rem;
+  --text-supporting-tablet--line-height: 1.6;
+
   /* Extracted type scale */
   --text-hero: 78px;
   --text-hero--line-height: 126px;

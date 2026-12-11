@@ -76,7 +76,7 @@ const ContactSection = () => {
         <div className="min-w-0">
           <SectionTitle title="Contact" tone="dark" />
 
-          <h2 className="font-sporting text-ink min-[1440px]:text-contact-display mt-6 text-[28px] leading-[1.449] font-bold tracking-[-0.03em] sm:text-[36px] md:text-[46px] lg:text-[64px] xl:mt-[39px] xl:text-[4.6vw]">
+          <h2 className="font-sporting text-ink text-section-heading-mobile md:text-section-heading-tablet xl:text-[4.6vw] min-[1440px]:text-contact-display mt-6 font-bold tracking-[-0.03em] xl:leading-[1.449] xl:mt-[39px]">
             <span className="block">Interested in</span>
             <span className="block">
               <span className="relative -top-[0.04em] -mr-[0.2em] -ml-[0.15em] inline-flex align-top">
@@ -86,7 +86,7 @@ const ContactSection = () => {
             </span>
           </h2>
 
-          <p className="font-brand text-ink min-[1440px]:text-body mt-4 max-w-[771px] text-[15px] leading-[26px] min-[1440px]:leading-[33px] md:text-[16px] md:leading-[28px] xl:mt-[16px]">
+          <p className="font-brand text-ink text-body-mobile md:text-body-tablet xl:text-[16px] xl:leading-[28px] min-[1440px]:text-body min-[1440px]:leading-[33px] mt-4 max-w-[771px] xl:mt-[16px]">
             We start every new client interaction with an in-depth discovery
             <br className="hidden lg:block" /> call where we get to know each other
           </p>
