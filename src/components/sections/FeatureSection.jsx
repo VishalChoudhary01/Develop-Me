@@ -478,7 +478,7 @@ const FeatureSection = () => {
         </div>
 
         {/* heading */}
-        <h2 className="max-w-heading-box font-sporting text-ink text-section-heading-mobile md:text-section-heading-tablet xl:text-hero mx-auto mt-6 w-full px-5 text-center font-bold tracking-[-0.03em] sm:px-8 md:w-max md:max-w-none md:px-0 md:whitespace-nowrap lg:mt-8 xl:leading-[1.615] xl:mt-[32px]">
+        <h2 className="max-w-heading-box font-sporting text-ink responsive-section-heading xl:text-hero mx-auto mt-6 w-full px-5 text-center font-bold tracking-[-0.03em] sm:px-8 md:w-max md:max-w-none md:px-0 md:whitespace-nowrap lg:mt-8 xl:leading-[1.615] xl:mt-[32px]">
           <span className="block">
             I’ve been{" "}
             <HeadMark delay={0.58} nudge="top-[0.04em]">

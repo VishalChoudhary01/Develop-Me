@@ -76,7 +76,7 @@ const ContactSection = () => {
         <div className="min-w-0">
           <SectionTitle title="Contact" tone="dark" />
 
-          <h2 className="font-sporting text-ink text-section-heading-mobile md:text-section-heading-tablet xl:text-[4.6vw] min-[1440px]:text-contact-display mt-6 font-bold tracking-[-0.03em] xl:leading-[1.449] xl:mt-[39px]">
+          <h2 className="font-sporting text-ink responsive-section-heading xl:text-[4.6vw] min-[1440px]:text-contact-display mt-6 font-bold tracking-[-0.03em] xl:leading-[1.449] xl:mt-[39px]">
             <span className="block">Interested in</span>
             <span className="block">
               <span className="relative -top-[0.04em] -mr-[0.2em] -ml-[0.15em] inline-flex align-top">

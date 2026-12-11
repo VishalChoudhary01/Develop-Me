@@ -60,12 +60,12 @@ const Footer = () => {
             <a
               href="#home"
               aria-label="Devlop.me home"
-              className="font-wordmark text-lime-brand xl:text-wordmark mt-px h-fit w-fit text-[26px] leading-none font-extrabold tracking-[-0.02em] md:text-[30px]"
+              className="font-wordmark text-lime-brand xl:text-wordmark mt-px h-fit w-fit text-[22px] leading-none font-extrabold tracking-[-0.02em] md:text-[26px]"
             >
               DEVLOP.ME
             </a>
 
-            <h2 className="font-sporting text-paper text-section-heading-mobile md:text-section-heading-tablet xl:text-display-large m-0 mt-8 font-bold tracking-[-0.07em] whitespace-nowrap md:mt-10 xl:leading-none xl:col-span-3 xl:col-start-2 xl:mt-0">
+            <h2 className="font-sporting text-paper responsive-section-heading xl:text-display-large m-0 mt-8 font-bold tracking-[-0.07em] whitespace-nowrap md:mt-10 xl:leading-none xl:col-span-3 xl:col-start-2 xl:mt-0">
               As you can
             </h2>
 
