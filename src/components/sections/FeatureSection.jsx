@@ -478,7 +478,7 @@ const FeatureSection = () => {
         </div>
 
         {/* heading */}
-        <h2 className="max-w-heading-box font-sporting text-ink xl:text-hero mx-auto mt-6 w-full px-5 text-center text-[29px] leading-[1.615] font-bold tracking-[-0.03em] sm:px-8 sm:text-[42px] md:w-max md:max-w-none md:px-0 md:text-[46px] md:whitespace-nowrap lg:mt-8 lg:text-[64px] xl:mt-[32px]">
+        <h2 className="max-w-heading-box font-sporting text-ink text-section-heading-mobile md:text-section-heading-tablet xl:text-hero mx-auto mt-6 w-full px-5 text-center font-bold tracking-[-0.03em] sm:px-8 md:w-max md:max-w-none md:px-0 md:whitespace-nowrap lg:mt-8 xl:mt-[32px]">
           <span className="block">
             I’ve been{" "}
             <HeadMark delay={0.58} nudge="top-[0.04em]">
@@ -494,7 +494,7 @@ const FeatureSection = () => {
         </h2>
 
         {/* paragraph */}
-        <p className="font-brand text-ink xl:text-body mx-auto mt-4 max-w-[960px] px-5 text-center text-[16px] leading-[28px] sm:px-8 lg:mt-[12px] lg:px-0 lg:leading-[30px] xl:translate-x-[12px]">
+        <p className="font-brand text-ink text-body-mobile md:text-body-tablet xl:text-body mx-auto mt-4 max-w-[960px] px-5 text-center sm:px-8 lg:mt-[12px] lg:px-0 xl:leading-[30px] xl:translate-x-[12px]">
           We start every new client interaction with an in-depth discovery call where we get
           <br className="hidden lg:block" /> to know each other and recommend the best course of
           action.

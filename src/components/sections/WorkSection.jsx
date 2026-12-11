@@ -73,7 +73,7 @@ const WorkCard = ({ step, active, tilt, reduced }) => (
     </div>
 
     <p
-      className={`font-brand xl:text-body mt-8 text-[15px] leading-[26px] transition-colors duration-300 md:text-[16px] md:leading-[28px] xl:mt-[40px] ${
+      className={`font-brand text-body-mobile md:text-body-tablet xl:text-body mt-8 transition-colors duration-300 xl:mt-[40px] ${
         active ? "text-ink" : "text-white/80"
       }`}
     >
@@ -101,7 +101,7 @@ const WorkSection = () => {
               <SectionTitle title="Work Process" tone="light" />
             </div>
 
-            <h2 className="font-sporting text-paper xl:text-section-heading text-[34px] leading-[1.483] font-bold tracking-[-0.03em] sm:text-[42px] lg:text-[48px] xl:text-center">
+            <h2 className="font-sporting text-paper text-section-heading-mobile md:text-section-heading-tablet xl:text-section-heading font-bold tracking-[-0.03em] xl:text-center">
               My Work Process
             </h2>
 

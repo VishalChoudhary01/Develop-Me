@@ -162,10 +162,10 @@ const SkillCard = ({ skill, slot, isActive, layout, reduced }) => {
           draggable={false}
           className="h-[72px] w-[79px] object-contain object-left md:h-[97px] md:w-[99px]"
         />
-        <h3 className="font-sporting md:text-card-title mt-6 text-[22px] leading-[30px] font-bold text-white md:mt-[35px]">
+        <h3 className="font-sporting text-card-title-mobile md:text-card-title-tablet xl:text-card-title mt-6 font-bold text-white md:mt-[35px]">
           {skill.title}
         </h3>
-        <p className="font-sporting md:text-description mt-3 max-w-[300px] text-[16px] leading-[27px] text-white/75 md:mt-[20px]">
+        <p className="font-sporting text-supporting-mobile md:text-supporting-tablet xl:text-description mt-3 max-w-[300px] text-white/75 md:mt-[20px]">
           {skill.text}
         </p>
       </motion.div>
@@ -213,7 +213,7 @@ const SkillSection = () => {
             <div>
               <SectionTitle title="Why Choose me" tone="light" />
 
-              <h2 className="font-sporting xl:text-section-heading mt-6 text-[30px] leading-[1.483] font-bold tracking-[-0.03em] sm:text-[42px] lg:text-[58px] xl:mt-[40px]">
+              <h2 className="font-sporting text-section-heading-mobile md:text-section-heading-tablet xl:text-section-heading mt-6 font-bold tracking-[-0.03em] xl:mt-[40px]">
                 My Extensive
                 <br />
                 List of Skills
@@ -221,7 +221,7 @@ const SkillSection = () => {
             </div>
 
             <div className="w-full lg:mt-[76px] lg:w-[400px] xl:mt-[94px] xl:w-[492px]">
-              <p className="font-sporting xl:text-body text-[16px] leading-[24px] tracking-tight text-white md:text-[18px] lg:text-right">
+              <p className="font-sporting text-body-mobile md:text-body-tablet xl:text-body xl:leading-[24px] tracking-tight text-white lg:text-right">
                 Building the worlds best marketing Your trusted partner for strategy, design, and
                 dev.
               </p>
