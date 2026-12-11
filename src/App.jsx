@@ -1,13 +1,22 @@
+import { useCallback, useState } from "react";
 import { ReactLenis } from "lenis/react";
 import Portfolio from "./pages/Portfolio";
 import { Footer, Header } from "./components/layout";
 import ScrollUI from "./components/common/ScrollUi";
-import InitialLoader from "./components/common/InitialLoader";
+import InitialLoader, { hasCompletedInitialLoader } from "./components/common/InitialLoader";
 
 function App() {
+  const [heroIntroComplete, setHeroIntroComplete] = useState(
+    () => hasCompletedInitialLoader(),
+  );
+
+  const handleLoaderComplete = useCallback(() => {
+    setHeroIntroComplete(true);
+  }, []);
+
   return (
     <>
-      <InitialLoader />
+      <InitialLoader onComplete={handleLoaderComplete} />
       <ReactLenis
         root
         options={{
@@ -22,7 +31,7 @@ function App() {
       />
       <ScrollUI />
       <Header />
-      <Portfolio />
+      <Portfolio heroIntroComplete={heroIntroComplete} />
       <Footer />
     </>
   );

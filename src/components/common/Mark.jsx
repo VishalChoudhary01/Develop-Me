@@ -2,7 +2,7 @@
 import { motion } from "motion/react";
 
 
-const Mark = ({ children, delay = 0, reduceMotion = false }) => (
+const Mark = ({ children, delay = 0, reduceMotion = false, active = true }) => (
   <span className="relative isolate inline-block h-[1.346em] overflow-hidden rounded-[0.14em] bg-transparent px-[0.18em] align-middle leading-[1.346em] whitespace-nowrap text-paper">
     {/* Black highlight rises from bottom */}
     <motion.span
@@ -15,7 +15,7 @@ const Mark = ({ children, delay = 0, reduceMotion = false }) => (
             }
       }
       animate={{
-        scaleY: 1,
+        scaleY: active ? 1 : 0,
       }}
       transition={{
         duration: reduceMotion ? 0 : 0.9,
@@ -39,8 +39,8 @@ const Mark = ({ children, delay = 0, reduceMotion = false }) => (
             }
       }
       animate={{
-        y: "0%",
-        opacity: 1,
+        y: active ? "0%" : "110%",
+        opacity: active ? 1 : 0,
       }}
       transition={{
         duration: reduceMotion ? 0 : 0.8,

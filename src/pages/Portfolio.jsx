@@ -1,16 +1,15 @@
-import {Hero,Skills,Feature,Work,Contact} from "../components/sections"
+import { Hero, Skills, Feature, Work, Contact } from "../components/sections";
 
-const Portfolio = () => {
+const Portfolio = ({ heroIntroComplete = true }) => {
   return (
     <>
-        <Hero/>
-        <Skills/>
-        <Feature/>
-        <Work/>
-        <Contact/>
+      <Hero introComplete={heroIntroComplete} />
+      <Skills />
+      <Feature />
+      <Work />
+      <Contact />
     </>
-  )
-}
+  );
+};
 
-export default Portfolio
-
+export default Portfolio;

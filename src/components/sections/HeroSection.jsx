@@ -34,7 +34,7 @@ const socials = [
   { label: "Facebook",  href: "#", node: <img src="/icons/fb.svg"        alt="" className={ICON} /> },
 ];
 
-const HeroSection = () => {
+const HeroSection = ({ introComplete = true }) => {
   const reduceMotion = useReducedMotion();
 
   return (
@@ -60,23 +60,23 @@ const HeroSection = () => {
                     }
               }
               animate={{
-                opacity: 1,
-                y: 0,
+                opacity: introComplete || reduceMotion ? 1 : 0,
+                y: introComplete || reduceMotion ? 0 : 28,
               }}
               transition={{
                 duration: reduceMotion ? 0 : 0.8,
-                delay: reduceMotion ? 0 : 0.12,
+                delay: reduceMotion || !introComplete ? 0 : 0.12,
                 ease: [0.22, 1, 0.36, 1],
               }}
               className="font-sporting xl:text-hero text-pretty text-[35px] leading-[1.615] font-bold tracking-[-0.03em] text-ink sm:text-[46px] lg:text-[78px]"
             >
               Trusted{" "}
-              <Mark delay={0.58} reduceMotion={reduceMotion}>
+              <Mark delay={0.58} reduceMotion={reduceMotion} active={introComplete || reduceMotion}>
                 Partner
               </Mark>{" "}
               for
               <br className="hidden md:block" /> Your Website{" "}
-              <Mark delay={0.95} reduceMotion={reduceMotion}>
+              <Mark delay={0.95} reduceMotion={reduceMotion} active={introComplete || reduceMotion}>
                 Develop.
               </Mark>
             </motion.h1>
@@ -96,12 +96,12 @@ const HeroSection = () => {
                         }
                   }
                   animate={{
-                    opacity: 1,
-                    y: 0,
+                    opacity: introComplete || reduceMotion ? 1 : 0,
+                    y: introComplete || reduceMotion ? 0 : 18,
                   }}
                   transition={{
                     duration: reduceMotion ? 0 : 0.65,
-                    delay: reduceMotion ? 0 : 1.3,
+                    delay: reduceMotion || !introComplete ? 0 : 0.9,
                     ease: [0.22, 1, 0.36, 1],
                   }}
                   className="font-sporting xl:text-body max-w-[703px] text-[18px] leading-[33px] text-ink"
@@ -125,9 +125,9 @@ const HeroSection = () => {
                         }
                   }
                   animate={{
-                    opacity: 1,
-                    y: 0,
-                    scale: 1,
+                    opacity: introComplete || reduceMotion ? 1 : 0,
+                    y: introComplete || reduceMotion ? 0 : 20,
+                    scale: introComplete || reduceMotion ? 1 : 0.96,
                   }}
                   transition={
                     reduceMotion
@@ -136,7 +136,7 @@ const HeroSection = () => {
                           type: "spring",
                           stiffness: 150,
                           damping: 19,
-                          delay: 1.45,
+                          delay: introComplete ? 1.1 : 0,
                         }
                   }
                   className="mt-8 inline-flex xl:mt-[42px]"
@@ -165,12 +165,12 @@ const HeroSection = () => {
                       }
                 }
                 animate={{
-                  opacity: 1,
-                  x: 0,
+                  opacity: introComplete || reduceMotion ? 1 : 0,
+                  x: introComplete || reduceMotion ? 0 : -18,
                 }}
                 transition={{
                   duration: reduceMotion ? 0 : 0.7,
-                  delay: reduceMotion ? 0 : 1.25,
+                  delay: reduceMotion || !introComplete ? 0 : 0.85,
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 className="mt-8 flex items-center gap-5 md:absolute md:inset-y-0 md:left-0 md:mt-0 md:block md:w-[110px]"

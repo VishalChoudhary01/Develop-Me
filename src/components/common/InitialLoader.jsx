@@ -1,42 +1,108 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 
+const SESSION_KEY = "devlop-me:initial-loader-complete";
 const MINIMUM_DISPLAY_MS = 850;
 const MAXIMUM_DISPLAY_MS = 4500;
+const EXIT_DURATION_MS = 420;
 
-const InitialLoader = () => {
+// This module-level guard also protects against an accidental component remount
+// before the browser session changes.
+let completedInCurrentDocument = false;
+
+export const hasCompletedInitialLoader = () => {
+  if (completedInCurrentDocument) return true;
+
+  try {
+    return window.sessionStorage.getItem(SESSION_KEY) === "true";
+  } catch {
+    return false;
+  }
+};
+
+const rememberLoaderCompletion = () => {
+  completedInCurrentDocument = true;
+
+  try {
+    window.sessionStorage.setItem(SESSION_KEY, "true");
+  } catch {
+    // The in-memory guard still prevents the loader from returning this page.
+  }
+};
+
+const InitialLoader = ({ onComplete }) => {
   const reduceMotion = useReducedMotion();
-  const [phase, setPhase] = useState("loading");
+  const [phase, setPhase] = useState(() =>
+    hasCompletedInitialLoader() ? "done" : "loading",
+  );
   const startedAt = useRef(Date.now());
+  const initialPhase = useRef(phase);
+  const exitStarted = useRef(false);
+  const finished = useRef(phase === "done");
 
+  // Lock the page only for the first intro. This effect deliberately does not
+  // depend on phase, so the scroll lock stays in place throughout the fade-out.
   useEffect(() => {
-    let finishTimer;
+    if (initialPhase.current === "done") return undefined;
 
-    const dismiss = () => {
+    const root = document.documentElement;
+    const body = document.body;
+    const previousRootOverflow = root.style.overflow;
+    const previousBodyOverflow = body.style.overflow;
+
+    root.style.overflow = "hidden";
+    body.style.overflow = "hidden";
+
+    let minimumTimer;
+    let fallbackTimer;
+
+    const beginExit = () => {
+      if (exitStarted.current || finished.current) return;
+      exitStarted.current = true;
+      window.clearTimeout(fallbackTimer);
+      setPhase("exit");
+    };
+
+    const handlePageLoad = () => {
       const elapsed = Date.now() - startedAt.current;
-      finishTimer = window.setTimeout(
-        () => setPhase("exit"),
+      minimumTimer = window.setTimeout(
+        beginExit,
         Math.max(0, MINIMUM_DISPLAY_MS - elapsed),
       );
     };
 
     if (document.readyState === "complete") {
-      dismiss();
+      handlePageLoad();
     } else {
-      window.addEventListener("load", dismiss, { once: true });
+      window.addEventListener("load", handlePageLoad, { once: true });
     }
 
-    const fallbackTimer = window.setTimeout(
-      () => setPhase("exit"),
-      MAXIMUM_DISPLAY_MS,
-    );
+    fallbackTimer = window.setTimeout(beginExit, MAXIMUM_DISPLAY_MS);
 
     return () => {
-      window.removeEventListener("load", dismiss);
-      window.clearTimeout(finishTimer);
+      window.removeEventListener("load", handlePageLoad);
+      window.clearTimeout(minimumTimer);
       window.clearTimeout(fallbackTimer);
+      root.style.overflow = previousRootOverflow;
+      body.style.overflow = previousBodyOverflow;
     };
   }, []);
+
+  // Complete only after the overlay has had time to finish its exit animation.
+  useEffect(() => {
+    if (phase !== "exit") return undefined;
+
+    const exitDuration = reduceMotion ? 160 : EXIT_DURATION_MS;
+    const finishTimer = window.setTimeout(() => {
+      if (finished.current) return;
+      finished.current = true;
+      rememberLoaderCompletion();
+      setPhase("done");
+      onComplete?.();
+    }, exitDuration + 40);
+
+    return () => window.clearTimeout(finishTimer);
+  }, [phase, onComplete, reduceMotion]);
 
   if (phase === "done") return null;
 
@@ -45,11 +111,8 @@ const InitialLoader = () => {
       initial={{ opacity: 1 }}
       animate={{ opacity: phase === "exit" ? 0 : 1 }}
       transition={{
-        duration: reduceMotion ? 0.16 : 0.42,
+        duration: reduceMotion ? 0.16 : EXIT_DURATION_MS / 1000,
         ease: [0.22, 1, 0.36, 1],
-      }}
-      onAnimationComplete={() => {
-        if (phase === "exit") setPhase("done");
       }}
       className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-[#000000] text-[#FDFFFB]"
       role="status"
