@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 
-const PERSISTENT_KEY = "devlop-me:intro-complete:v2";
 const MINIMUM_DISPLAY_MS = 850;
 const MAXIMUM_DISPLAY_MS = 4500;
 const EXIT_DURATION_MS = 420;
@@ -10,24 +9,13 @@ const EXIT_DURATION_MS = 420;
 // loader that has already completed in the current page lifecycle.
 let completedInCurrentDocument = false;
 
-export const hasCompletedInitialLoader = () => {
-  if (completedInCurrentDocument) return true;
+// A fresh document always starts with the loader. This guard only prevents
+// the loader from replaying because of an accidental component remount while
+// the same page is already open.
+export const hasCompletedInitialLoader = () => completedInCurrentDocument;
 
-  try {
-    return window.localStorage.getItem(PERSISTENT_KEY) === "true";
-  } catch {
-    return false;
-  }
-};
-
-const rememberLoaderCompletion = () => {
+const markLoaderCompleted = () => {
   completedInCurrentDocument = true;
-
-  try {
-    window.localStorage.setItem(PERSISTENT_KEY, "true");
-  } catch {
-    // The in-memory guard still prevents the loader from returning this page.
-  }
 };
 
 const InitialLoader = ({ onComplete }) => {
@@ -108,7 +96,7 @@ const InitialLoader = ({ onComplete }) => {
       if (finished.current) return;
       finished.current = true;
       unlockScrollRef.current();
-      rememberLoaderCompletion();
+      markLoaderCompleted();
       setPhase("done");
       onComplete?.();
     }, exitDuration + 40);
@@ -126,16 +114,16 @@ const InitialLoader = ({ onComplete }) => {
         duration: reduceMotion ? 0.16 : EXIT_DURATION_MS / 1000,
         ease: [0.22, 1, 0.36, 1],
       }}
-      className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-[#000000] text-[#FDFFFB]"
+      className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-[#000000] px-5 text-center text-[#FDFFFB]"
       role="status"
       aria-label="Loading DEVLOP.ME"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute size-[280px] rounded-full bg-[radial-gradient(circle,rgba(199,255,66,0.11)_0%,rgba(199,255,66,0.035)_34%,transparent_70%)]"
+        className="pointer-events-none absolute size-[min(72vw,280px)] rounded-full bg-[radial-gradient(circle,rgba(199,255,66,0.11)_0%,rgba(199,255,66,0.035)_34%,transparent_70%)]"
       />
 
-      <div className="relative grid size-[112px] place-items-center">
+      <div className="relative grid size-[clamp(88px,24vw,112px)] shrink-0 place-items-center">
         <motion.span
           aria-hidden="true"
           initial={false}
@@ -158,7 +146,7 @@ const InitialLoader = ({ onComplete }) => {
             duration: reduceMotion ? 0.16 : 0.72,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="relative z-10 h-[58px] w-[58px] object-contain"
+          className="relative z-10 size-[clamp(44px,12vw,58px)] object-contain"
         />
       </div>
 
@@ -166,7 +154,7 @@ const InitialLoader = ({ onComplete }) => {
         initial={reduceMotion ? false : { opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: reduceMotion ? 0 : 0.18, duration: 0.45 }}
-        className="font-brand mt-9 text-[11px] leading-none tracking-[0.32em] text-white/55"
+        className="font-brand mt-7 text-[10px] leading-none tracking-[0.2em] text-white/55 sm:mt-9 sm:text-[11px] sm:tracking-[0.32em]"
       >
         LOADING <span className="font-semibold text-lime-brand">DEVLOP.ME</span>
       </motion.p>
