@@ -2,7 +2,7 @@
   <img src="public/logo-mark.svg" width="76" height="76" alt="DEVLOP.ME logo mark" />
   <h1>DEVLOP.ME</h1>
   <p><strong>Creative web development · Thoughtful interfaces · Motion-led experiences</strong></p>
-  <p><a href="https://develop-7a58oq36g-vishal-kumar-choudharys-projects.vercel.app/">Live website</a> · <a href="https://github.com/VishalChoudhary01/Develop-Me">Source code</a></p>
+  <p><a href="https://develop-7a58oq36g-vishal-kumar-choudharys-projects.vercel.app/">Live website</a> 
 </div>
 
 ---
