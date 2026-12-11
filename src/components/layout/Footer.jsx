@@ -65,7 +65,7 @@ const Footer = () => {
               DEVLOP.ME
             </a>
 
-            <h2 className="font-sporting text-paper text-[length:var(--text-section-heading-mobile)] leading-[var(--text-section-heading-mobile--line-height)] md:text-[length:var(--text-section-heading-tablet)] md:leading-[var(--text-section-heading-tablet--line-height)] xl:text-display-large m-0 mt-8 font-bold tracking-[-0.07em] whitespace-nowrap md:mt-10 xl:leading-none xl:col-span-3 xl:col-start-2 xl:mt-0">
+            <h2 className="font-sporting text-paper text-section-heading-mobile md:text-section-heading-tablet xl:text-display-large m-0 mt-8 font-bold tracking-[-0.07em] whitespace-nowrap md:mt-10 xl:leading-none xl:col-span-3 xl:col-start-2 xl:mt-0">
               As you can
             </h2>
 

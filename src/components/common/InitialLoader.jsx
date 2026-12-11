@@ -53,6 +53,10 @@ const InitialLoader = ({ onComplete }) => {
   useEffect(() => {
     if (initialPhase.current === "done") return undefined;
 
+    // Persist as soon as the first loader display begins. This prevents a
+    // remount or scroll-driven subtree update from replaying the overlay.
+    rememberLoaderCompletion();
+
     const root = document.documentElement;
     const body = document.body;
     const previousRootOverflow = root.style.overflow;

@@ -101,7 +101,7 @@ const WorkSection = () => {
               <SectionTitle title="Work Process" tone="light" />
             </div>
 
-            <h2 className="font-sporting text-paper text-[length:var(--text-section-heading-mobile)] leading-[var(--text-section-heading-mobile--line-height)] md:text-[length:var(--text-section-heading-tablet)] md:leading-[var(--text-section-heading-tablet--line-height)] xl:text-section-heading font-bold tracking-[-0.03em] xl:text-center">
+            <h2 className="font-sporting text-paper text-section-heading-mobile md:text-section-heading-tablet xl:text-section-heading font-bold tracking-[-0.03em] xl:text-center">
               My Work Process
             </h2>
 

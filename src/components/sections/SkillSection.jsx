@@ -213,7 +213,7 @@ const SkillSection = () => {
             <div>
               <SectionTitle title="Why Choose me" tone="light" />
 
-              <h2 className="font-sporting text-[length:var(--text-section-heading-mobile)] leading-[var(--text-section-heading-mobile--line-height)] md:text-[length:var(--text-section-heading-tablet)] md:leading-[var(--text-section-heading-tablet--line-height)] xl:text-section-heading mt-6 font-bold tracking-[-0.03em] xl:mt-[40px]">
+              <h2 className="font-sporting text-section-heading-mobile md:text-section-heading-tablet xl:text-section-heading mt-6 font-bold tracking-[-0.03em] xl:mt-[40px]">
                 My Extensive
                 <br />
                 List of Skills
